@@ -1,0 +1,1 @@
+UPDATE public.consultations c SET status='lab_completed', updated_at=now() WHERE status='pending_lab' AND EXISTS (SELECT 1 FROM public.lab_tests t WHERE t.consultation_id=c.id) AND NOT EXISTS (SELECT 1 FROM public.lab_tests t WHERE t.consultation_id=c.id AND t.status<>'completed');

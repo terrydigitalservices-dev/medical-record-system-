@@ -1,0 +1,191 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Medical clean palette: calm teal/blue primary, neutral surfaces */
+  --background: oklch(0.99 0.005 220);
+  --foreground: oklch(0.22 0.03 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.03 240);
+  --primary: oklch(0.55 0.13 215);
+  --primary-foreground: oklch(0.99 0.005 220);
+  --secondary: oklch(0.95 0.015 220);
+  --secondary-foreground: oklch(0.28 0.04 240);
+  --muted: oklch(0.96 0.01 220);
+  --muted-foreground: oklch(0.5 0.02 240);
+  --accent: oklch(0.93 0.04 200);
+  --accent-foreground: oklch(0.28 0.04 240);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0.005 220);
+  --success: oklch(0.62 0.16 155);
+  --success-foreground: oklch(0.99 0.005 220);
+  --warning: oklch(0.78 0.15 80);
+  --warning-foreground: oklch(0.25 0.05 80);
+  --border: oklch(0.91 0.012 220);
+  --input: oklch(0.91 0.012 220);
+  --ring: oklch(0.55 0.13 215);
+  --sidebar: oklch(0.985 0.005 220);
+  --sidebar-foreground: oklch(0.22 0.03 240);
+  --sidebar-primary: oklch(0.55 0.13 215);
+  --sidebar-primary-foreground: oklch(0.99 0.005 220);
+  --sidebar-accent: oklch(0.95 0.015 220);
+  --sidebar-accent-foreground: oklch(0.28 0.04 240);
+  --sidebar-border: oklch(0.91 0.012 220);
+  --sidebar-ring: oklch(0.55 0.13 215);
+}
+
+.dark {
+  --background: oklch(0.18 0.02 240);
+  --foreground: oklch(0.96 0.01 220);
+  --card: oklch(0.22 0.025 240);
+  --card-foreground: oklch(0.96 0.01 220);
+  --popover: oklch(0.22 0.025 240);
+  --popover-foreground: oklch(0.96 0.01 220);
+  --primary: oklch(0.7 0.13 210);
+  --primary-foreground: oklch(0.18 0.02 240);
+  --secondary: oklch(0.28 0.03 240);
+  --secondary-foreground: oklch(0.96 0.01 220);
+  --muted: oklch(0.26 0.025 240);
+  --muted-foreground: oklch(0.7 0.02 220);
+  --accent: oklch(0.32 0.05 210);
+  --accent-foreground: oklch(0.96 0.01 220);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.96 0.01 220);
+  --success: oklch(0.7 0.16 155);
+  --success-foreground: oklch(0.18 0.02 240);
+  --warning: oklch(0.8 0.15 80);
+  --warning-foreground: oklch(0.18 0.02 240);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.7 0.13 210);
+  --sidebar: oklch(0.2 0.022 240);
+  --sidebar-foreground: oklch(0.96 0.01 220);
+  --sidebar-primary: oklch(0.7 0.13 210);
+  --sidebar-primary-foreground: oklch(0.18 0.02 240);
+  --sidebar-accent: oklch(0.28 0.03 240);
+  --sidebar-accent-foreground: oklch(0.96 0.01 220);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.7 0.13 210);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Hospital record print layout */
+.print-only { display: none; }
+
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .screen-only { display: none !important; }
+  body {
+    background: white !important;
+    color: #111 !important;
+    font-family: "Times New Roman", Georgia, serif !important;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  .print-area { padding: 0 !important; }
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+
+  .pr-doc { color: #111; }
+  .pr-letterhead {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    border-bottom: 2px solid #111; padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .pr-letterhead .pr-hosp-name { font-size: 18pt; font-weight: 700; letter-spacing: 0.5px; }
+  .pr-letterhead .pr-hosp-meta { font-size: 9.5pt; color: #333; }
+  .pr-letterhead .pr-logo {
+    width: 56px; height: 56px; border: 1.5px solid #111; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; font-size: 16pt;
+  }
+  .pr-doc-title {
+    text-align: center; font-size: 13pt; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 2px; margin: 6px 0 14px;
+    border-top: 0.5px solid #888; border-bottom: 0.5px solid #888; padding: 6px 0;
+  }
+  .pr-section-title {
+    font-size: 10pt; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.2px; color: #111; margin: 14px 0 6px;
+    border-bottom: 1px solid #111; padding-bottom: 3px;
+  }
+  .pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+  .pr-row { display: flex; gap: 6px; padding: 3px 0; border-bottom: 0.5px dotted #bbb; }
+  .pr-row .pr-k { width: 130px; font-weight: 700; color: #333; }
+  .pr-row .pr-v { flex: 1; }
+  .pr-allergy {
+    border: 1.5px solid #b00; background: #fff3f3; padding: 6px 10px;
+    margin: 8px 0; font-weight: 700; color: #900;
+  }
+  .pr-rec {
+    border: 1px solid #333; padding: 8px 10px; margin-bottom: 10px;
+    page-break-inside: avoid;
+  }
+  .pr-rec-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid #888; padding-bottom: 4px; margin-bottom: 6px;
+  }
+  .pr-rec-head .pr-date { font-weight: 700; }
+  .pr-rec-head .pr-doc { font-size: 9.5pt; color: #555; }
+  .pr-rec-field { margin: 4px 0; }
+  .pr-rec-field .pr-label { font-weight: 700; text-transform: uppercase; font-size: 8.5pt; letter-spacing: 0.8px; color: #444; }
+  .pr-rec-field .pr-text { white-space: pre-wrap; }
+  .pr-footer {
+    margin-top: 22px; padding-top: 10px; border-top: 1px solid #333;
+    display: flex; justify-content: space-between; font-size: 9pt; color: #444;
+  }
+  .pr-sig {
+    margin-top: 30px; display: flex; justify-content: space-between; gap: 40px;
+  }
+  .pr-sig .pr-sig-block { flex: 1; border-top: 1px solid #111; padding-top: 4px; font-size: 9pt; }
+}
